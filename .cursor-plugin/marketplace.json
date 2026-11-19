@@ -10,7 +10,7 @@
       "name": "flexconnect-telemetry",
       "source": "./plugins/flexconnect-telemetry",
       "description": "Agent access to Flexconnect device telemetry and annotations via MCP.",
-      "version": "1.3.0"
+      "version": "1.3.1"
     }
   ]
 }

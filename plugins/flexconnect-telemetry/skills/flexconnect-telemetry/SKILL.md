@@ -14,7 +14,9 @@ an experiment (`telemetry_*_annotation*` tools), use the
 ## Workflow
 
 1. **Find the device.** Call `telemetry_list_devices` to map the alias the user
-   mentions ("device 12") to a `device_id`. Don't guess ids.
+   mentions ("device 12") to a `device_id`. Don't guess ids. If the user gives
+   the device's 8-character short code instead, pass it as the `device_id`
+   directly; every tool accepts it.
 2. **Find the field names.** Call `telemetry_list_fields` with the `device_id`
    before asking for a specific signal. Field names are device-specific; use
    them exactly as returned.

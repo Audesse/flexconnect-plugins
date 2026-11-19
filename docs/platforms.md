@@ -74,3 +74,17 @@ formats are moving fast. Check the linked docs when something stops loading.
   don't support `${env:NAME}`.
 - Transport is inferred from `url`/`command`, so omit `type`.
 - Docs: <https://cursor.com/docs/plugins>, <https://cursor.com/docs/reference/plugins>
+
+## Anthropic plugin directory
+
+Rules checked when submitting to Anthropic's plugin directory:
+
+- A `LICENSE` file is required at the repo root. Ours is proprietary, so
+  the manifests carry no `license` field (it expects an SPDX id).
+- A plugin that connects to a remote MCP server should set
+  `privacyPolicyUrl` in `.claude-plugin/plugin.json`. Without it the
+  directory shows a warning, which doesn't block submission.
+- Only these file types are allowed in a plugin: Markdown, text, JSON, YAML,
+  PNG, JPEG, GIF, WebP, ICO. An `.svg` is allowed only as the plugin's
+  `icon`, so other images (like `logo-dark`) must be PNG.
+  `scripts/validate.py` enforces this.

@@ -1,6 +1,6 @@
 {
   "name": "flexconnect-telemetry",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Agent access to Flexconnect device telemetry (device list, overview, last/range readings) and device annotations via the Flexconnect MCP server.",
   "author": {
     "name": "Audesse"
@@ -29,6 +29,6 @@
     "websiteURL": "https://audesseinc.com",
     "composerIcon": "./assets/logo.svg",
     "logo": "./assets/logo.svg",
-    "logoDark": "./assets/logo-dark.svg"
+    "logoDark": "./assets/logo-dark.png"
   }
 }

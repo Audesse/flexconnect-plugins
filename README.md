@@ -9,7 +9,7 @@ repo, with guides for connecting the same servers to **claude.ai**,
 
 | Plugin | What it does |
 | - | - |
-| [`flexconnect-telemetry`](plugins/flexconnect-telemetry/) | Read-only access to your org's Flexconnect device telemetry (device list, overview, latest values, time ranges) via the Flexconnect MCP server |
+| [`flexconnect-telemetry`](plugins/flexconnect-telemetry/) | Access to your org's Flexconnect device telemetry (device list, overview, latest values, time ranges) and device annotations via the Flexconnect MCP server |
 
 ## Install
 

@@ -24,7 +24,7 @@ Tools (scoped to whatever org/devices your token is authorized for):
 | `.cursor-plugin/plugin.json` + `cursor.mcp.json` | Cursor |
 | `skills/flexconnect-telemetry/SKILL.md` | all clients |
 | `skills/flexconnect-annotations/SKILL.md` | all clients |
-| `assets/logo.svg`, `assets/logo-dark.svg` | plugin icon (Claude Code, Codex, Cursor) |
+| `assets/logo.svg`, `assets/logo-dark.png` | plugin icon (Claude Code, Codex, Cursor) |
 
 ## 1. Sign in
 

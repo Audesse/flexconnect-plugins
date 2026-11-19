@@ -11,6 +11,8 @@ Checks:
 - each plugin is listed in all four marketplaces, with a source path that
   points at it, and nothing is listed that doesn't exist
 - skills have SKILL.md frontmatter whose `name` matches the folder
+- plugin files use only types Anthropic's plugin directory accepts (an .svg
+  is allowed only as the plugin's `icon`)
 - no MCP config contains something that looks like a real credential
 """
 
@@ -35,6 +37,7 @@ MANIFESTS = {
     "codex": ".codex-plugin/plugin.json",
     "cursor": ".cursor-plugin/plugin.json",
 }
+ALLOWED_EXTENSIONS = {".md", ".txt", ".json", ".yaml", ".yml", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
 REQUIRED_FILES = [".mcp.json", "README.md"]
 SECRET_PATTERN = re.compile(r"flx_[A-Za-z0-9]{8,}|eyJ[A-Za-z0-9_-]{10,}\.|sk-[A-Za-z0-9]{16,}")
 
@@ -80,6 +83,14 @@ def check_plugin(plugin_dir: Path) -> tuple[str, str] | None:
         mcp = manifests[client].get("mcpServers")
         if isinstance(mcp, str) and not (plugin_dir / mcp).exists():
             errors.append(f"{rel}/{MANIFESTS[client]}: mcpServers -> missing {mcp}")
+
+    icon = manifests["claude"].get("icon")
+    icon_path = (plugin_dir / icon).resolve() if isinstance(icon, str) else None
+    for f in sorted(plugin_dir.rglob("*")):
+        if f.is_file() and f.suffix.lower() not in ALLOWED_EXTENSIONS:
+            if f.suffix.lower() == ".svg" and f.resolve() == icon_path:
+                continue
+            errors.append(f"{f.relative_to(ROOT)}: file type not allowed in plugin directory; convert images to PNG")
 
     for mcp_file in plugin_dir.glob("*mcp.json"):
         load(mcp_file)
